@@ -1,0 +1,206 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Outfit", "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+
+:root {
+  color-scheme: dark;
+  /* VoltByte Work Obsidian Palette (derived from banner) */
+  --vb-bg: #07070a;
+  --vb-panel: #0d0e13;
+  --vb-surface: #13141c;
+  --vb-elevated: #1a1c26;
+  --vb-border: #222533;
+  --vb-border-strong: #32364a;
+  --vb-text: #f3f4f8;
+  --vb-text-muted: #9498ab;
+  --vb-text-dim: #62667a;
+  --vb-violet: #8b5cf6;
+  --vb-violet-soft: #a78bfa;
+  --vb-crimson: #e11d48;
+  --vb-crimson-soft: #fb7185;
+  --vb-white: #ffffff;
+  --vb-meter-ok: #22c55e;
+  --vb-meter-warn: #f59e0b;
+  --vb-meter-clip: #ef4444;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+  width: 100%;
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+  font-family: var(--font-sans);
+  background-color: var(--vb-bg);
+  color: var(--vb-text);
+  letter-spacing: 0.005em;
+}
+
+/* Architectural obsidian grid subtle backdrop matching VoltByte Work banner */
+.vb-grid-bg {
+  background-color: #07070a;
+  background-image:
+    radial-gradient(circle at 6% 96%, rgba(124, 58, 237, 0.14) 0%, transparent 42%),
+    radial-gradient(circle at 96% 4%, rgba(225, 29, 72, 0.12) 0%, transparent 38%),
+    linear-gradient(to right, rgba(255, 255, 255, 0.028) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.028) 1px, transparent 1px);
+  background-size: 100% 100%, 100% 100%, 28px 28px, 28px 28px;
+}
+
+/* Precision studio scrollbars */
+::-webkit-scrollbar {
+  width: 5px;
+  height: 5px;
+}
+
+::-webkit-scrollbar-track {
+  background: #0a0b0f;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #272a3a;
+  border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #3d425a;
+}
+
+/* Minimalist studio range inputs */
+input[type="range"].studio-slider {
+  -webkit-appearance: none;
+  appearance: none;
+  background: transparent;
+  cursor: pointer;
+}
+
+input[type="range"].studio-slider:focus-visible {
+  outline: 1px solid var(--vb-violet);
+  outline-offset: 2px;
+  border-radius: 2px;
+}
+
+input[type="range"].studio-slider::-webkit-slider-runnable-track {
+  height: 3px;
+  border-radius: 2px;
+  background: #242736;
+}
+
+input[type="range"].studio-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 11px;
+  height: 11px;
+  margin-top: -4px;
+  border-radius: 999px;
+  background: #f3f4f8;
+  border: 1.5px solid #07070a;
+  box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.15);
+  transition: transform 140ms cubic-bezier(0.16, 1, 0.3, 1), background-color 140ms ease;
+}
+
+input[type="range"].studio-slider:hover::-webkit-slider-thumb {
+  background: #ffffff;
+  transform: scale(1.16);
+}
+
+input[type="range"].studio-slider::-moz-range-track {
+  height: 3px;
+  border-radius: 2px;
+  background: #242736;
+}
+
+input[type="range"].studio-slider::-moz-range-thumb {
+  width: 11px;
+  height: 11px;
+  border-radius: 999px;
+  background: #f3f4f8;
+  border: 1.5px solid #07070a;
+}
+
+/* Vertical console fader */
+input[type="range"].studio-fader-v {
+  -webkit-appearance: none;
+  appearance: none;
+  writing-mode: vertical-lr;
+  direction: rtl;
+  background: transparent;
+  cursor: ns-resize;
+}
+
+input[type="range"].studio-fader-v::-webkit-slider-runnable-track {
+  width: 3px;
+  border-radius: 2px;
+  background: #242736;
+}
+
+input[type="range"].studio-fader-v::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 18px;
+  height: 9px;
+  margin-left: -7.5px;
+  border-radius: 2px;
+  background: linear-gradient(180deg, #f3f4f8 0%, #b5bacd 50%, #f3f4f8 100%);
+  border: 1px solid #07070a;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.7);
+}
+
+input[type="range"].studio-fader-v:hover::-webkit-slider-thumb {
+  background: linear-gradient(180deg, #ffffff 0%, #d4d8e6 50%, #ffffff 100%);
+}
+
+/* Smooth CSS transitions for panels and controls */
+.studio-transition {
+  transition:
+    background-color 150ms cubic-bezier(0.16, 1, 0.3, 1),
+    border-color 150ms cubic-bezier(0.16, 1, 0.3, 1),
+    color 150ms cubic-bezier(0.16, 1, 0.3, 1),
+    opacity 150ms cubic-bezier(0.16, 1, 0.3, 1),
+    transform 150ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@keyframes modalEnter {
+  from {
+    opacity: 0;
+    transform: translateY(5px) scale(0.985);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.studio-modal-enter {
+  animation: modalEnter 170ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes tooltipEnter {
+  from {
+    opacity: 0;
+    transform: translateY(3px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.vb-tooltip-enter {
+  animation: tooltipEnter 160ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .studio-transition,
+  .studio-modal-enter,
+  .vb-tooltip-enter {
+    animation: none !important;
+    transition: none !important;
+  }
+}

@@ -1,0 +1,6 @@
+{
+  "name": "Órbita",
+  "description": "Espacializador y editor de audio 3D profesional para navegador con canales, mezcla, línea de tiempo y escena espacial.",
+  "requestFramePermissions": ["microphone"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
