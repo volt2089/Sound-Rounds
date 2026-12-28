@@ -1,0 +1,10 @@
+services:
+  voltbyte-sound-rounds:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: voltbyte-sound-rounds:latest
+    container_name: voltbyte-sound-rounds
+    ports:
+      - "${PORT:-3000}:80"
+    restart: unless-stopped
