@@ -914,7 +914,7 @@ export default function App() {
   return (
     <div
       data-state={isPlaying ? 'playing' : 'stopped'}
-      className="flex h-screen w-screen flex-col overflow-hidden bg-[#07070A] text-[#F8FAFC]"
+      className="flex h-dvh w-full max-w-full flex-col overflow-hidden bg-[#07070A] text-[#F8FAFC]"
     >
       {/* Top Studio Bar */}
       <TopBar
@@ -939,7 +939,7 @@ export default function App() {
       {(notice || !isOnline) && (
         <div
           role={notice?.type === 'error' ? 'alert' : 'status'}
-          className={`flex items-center justify-between gap-3 px-4 py-1.5 text-xs border-b shrink-0 ${
+          className={`flex items-center justify-between gap-2 sm:gap-3 px-3 sm:px-4 py-1.5 text-xs border-b shrink-0 ${
             notice?.type === 'error'
               ? 'bg-[#260D14] border-[#E11D48]/50 text-[#FDA4AF]'
               : !isOnline
@@ -947,16 +947,18 @@ export default function App() {
                 : 'bg-[#13141E] border-[#262938] text-[#CBD5E1]'
           }`}
         >
-          <div className="flex items-center gap-2 min-w-0">
+          <div className="flex items-start sm:items-center gap-2 min-w-0">
             {!isOnline && !notice ? (
               <>
-                <WifiOff className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
-                <span>Modo sin conexión activo — VoltByte Sound Rounds funciona completamente en local.</span>
+                <WifiOff className="w-3.5 h-3.5 shrink-0 mt-0.5 sm:mt-0" aria-hidden="true" />
+                <span className="leading-snug">
+                  Modo sin conexión activo — VoltByte Sound Rounds funciona completamente en local.
+                </span>
               </>
             ) : (
               <>
-                <AlertCircle className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
-                <span className="truncate">{notice?.message}</span>
+                <AlertCircle className="w-3.5 h-3.5 shrink-0 mt-0.5 sm:mt-0" aria-hidden="true" />
+                <span className="leading-snug break-words">{notice?.message}</span>
               </>
             )}
           </div>
@@ -967,9 +969,9 @@ export default function App() {
               data-tip-title="Cerrar aviso"
               data-tip="Oculta esta notificación sin afectar al proyecto actual."
               onClick={() => setNotice(null)}
-              className="p-0.5 hover:opacity-80 shrink-0"
+              className="flex min-h-[44px] min-w-[44px] sm:min-h-0 sm:min-w-0 items-center justify-center p-0.5 hover:opacity-80 shrink-0"
             >
-              <X className="w-3.5 h-3.5" aria-hidden="true" />
+              <X className="w-4 h-4 sm:w-3.5 sm:h-3.5" aria-hidden="true" />
             </button>
           )}
         </div>
@@ -1019,7 +1021,7 @@ export default function App() {
             <div
               role="tablist"
               aria-label="Vistas del motor de audio"
-              className="flex h-8 shrink-0 items-center justify-between gap-1 border-b border-[#1D1F2C] bg-[#0A0B10] px-2.5 overflow-x-auto select-none"
+              className="flex min-h-[48px] sm:min-h-0 sm:h-8 shrink-0 items-center justify-between gap-1 border-b border-[#1D1F2C] bg-[#0A0B10] px-2 sm:px-2.5 overflow-x-auto select-none"
             >
               <div className="flex items-center gap-1">
                 {(
@@ -1067,7 +1069,7 @@ export default function App() {
                       onClick={() => setWorkspaceView(id)}
                       data-tip-title={label}
                       data-tip={tip}
-                      className={`inline-flex items-center gap-1.5 rounded px-2.5 py-1 text-[11px] font-medium studio-transition whitespace-nowrap ${
+                      className={`inline-flex min-h-[44px] sm:min-h-0 items-center gap-1.5 rounded px-3 sm:px-2.5 py-1 text-xs sm:text-[11px] font-medium studio-transition whitespace-nowrap ${
                         active
                           ? 'bg-[#1B1D2B] text-[#F8FAFC] border border-[#2C3045]'
                           : 'text-[#64748B] hover:text-[#CBD5E1] border border-transparent'
@@ -1354,7 +1356,7 @@ export default function App() {
       {/* Mobile Bottom Navigation Bar */}
       <nav
         aria-label="Navegación móvil de zonas"
-        className="flex lg:hidden h-11 shrink-0 items-center justify-around border-t border-[#1D1F2C] bg-[#0A0B10] px-1 select-none"
+        className="pb-safe flex lg:hidden min-h-[56px] shrink-0 items-center justify-around border-t border-[#1D1F2C] bg-[#0A0B10] px-1 select-none"
       >
         {[
           {
@@ -1385,6 +1387,7 @@ export default function App() {
           <button
             key={id}
             type="button"
+            data-testid={`mobile-nav-${id}`}
             data-tip-title={`Vista: ${label}`}
             data-tip={tip}
             onClick={() => {
@@ -1393,7 +1396,7 @@ export default function App() {
                 setBottomView('timeline');
               }
             }}
-            className={`flex flex-1 flex-col items-center justify-center gap-0.5 py-1 text-[10px] font-medium studio-transition ${
+            className={`flex min-h-[48px] min-w-[48px] flex-1 flex-col items-center justify-center gap-0.5 py-1.5 text-[11px] font-medium studio-transition ${
               mobileTab === id ? 'text-[#A78BFA]' : 'text-[#64748B]'
             }`}
           >

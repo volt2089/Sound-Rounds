@@ -94,7 +94,7 @@ export const ChannelList: React.FC<ChannelListProps> = ({
             </span>
           </div>
 
-          <div className="flex items-center gap-1 shrink-0">
+          <div className="flex items-center gap-1.5 sm:gap-1 shrink-0">
             <button
               type="button"
               onClick={onAddChannel}
@@ -102,9 +102,9 @@ export const ChannelList: React.FC<ChannelListProps> = ({
               aria-label="Añadir nueva pista sin límite"
               data-tip-title="Añadir pista (Sin límite)"
               data-tip="Crea una nueva pista de audio vacía con su propio punto 3D y ecualizador espectral. No hay límite de canales."
-              className="flex items-center gap-1 rounded bg-[#F8FAFC] px-2 py-1 text-[11px] font-semibold text-[#07070A] hover:bg-white studio-transition whitespace-nowrap shrink-0"
+              className="flex min-h-[44px] min-w-[44px] sm:min-h-0 sm:min-w-0 items-center justify-center gap-1 rounded bg-[#F8FAFC] px-2.5 sm:px-2 py-1 text-xs sm:text-[11px] font-semibold text-[#07070A] hover:bg-white studio-transition whitespace-nowrap shrink-0"
             >
-              <Plus className="w-3.5 h-3.5" aria-hidden="true" />
+              <Plus className="w-4 h-4 sm:w-3.5 sm:h-3.5" aria-hidden="true" />
               <span>Pista</span>
             </button>
 
@@ -114,30 +114,32 @@ export const ChannelList: React.FC<ChannelListProps> = ({
               aria-label="Importar archivo de audio WAV, MP3, FLAC, OGG o M4A"
               data-tip-title="Importar archivos de audio"
               data-tip="Añade uno o varios archivos WAV, MP3, FLAC, OGG o M4A directamente como pistas espaciales."
-              className="flex items-center gap-1 rounded border border-[#262938] bg-[#13141C] px-2 py-1 text-[11px] font-medium text-[#CBD5E1] hover:border-[#8B5CF6] hover:text-[#F8FAFC] studio-transition whitespace-nowrap shrink-0"
+              className="flex min-h-[44px] min-w-[44px] sm:min-h-0 sm:min-w-0 items-center justify-center gap-1 rounded border border-[#262938] bg-[#13141C] px-2.5 sm:px-2 py-1 text-xs sm:text-[11px] font-medium text-[#CBD5E1] hover:border-[#8B5CF6] hover:text-[#F8FAFC] studio-transition whitespace-nowrap shrink-0"
             >
-              <Upload className="w-3.5 h-3.5" aria-hidden="true" />
+              <Upload className="w-4 h-4 sm:w-3.5 sm:h-3.5" aria-hidden="true" />
               <span>Importar</span>
             </button>
 
             <button
               type="button"
               onClick={() => onToggleRecord(selectedChannelId ?? undefined)}
+              data-testid="record-mic-btn"
               aria-label={isRecording ? 'Detener grabación de micrófono' : 'Grabar del micrófono'}
               aria-pressed={isRecording}
               data-tip-title={isRecording ? 'Detener grabación' : 'Grabar desde el micrófono'}
               data-tip="Graba voz o instrumentos en directo desde tu micrófono y colócalos automáticamente en la pista seleccionada."
-              className={`flex items-center justify-center rounded border px-1.5 py-1 text-[11px] font-medium studio-transition shrink-0 ${
+              className={`flex min-h-[44px] min-w-[44px] sm:min-h-0 sm:min-w-0 items-center justify-center gap-1.5 rounded border px-3 sm:px-1.5 py-1 text-xs sm:text-[11px] font-medium studio-transition shrink-0 ${
                 isRecording
                   ? 'border-[#E11D48] bg-[#E11D48]/20 text-[#FB7185]'
                   : 'border-[#262938] bg-[#13141C] text-[#CBD5E1] hover:border-[#E11D48] hover:text-[#F8FAFC]'
               }`}
             >
               {isRecording ? (
-                <Square className="w-3.5 h-3.5 fill-current" aria-hidden="true" />
+                <Square className="w-4 h-4 sm:w-3.5 sm:h-3.5 fill-current" aria-hidden="true" />
               ) : (
-                <Mic className="w-3.5 h-3.5" aria-hidden="true" />
+                <Mic className="w-4 h-4 sm:w-3.5 sm:h-3.5" aria-hidden="true" />
               )}
+              <span className="sm:hidden">{isRecording ? 'Detener' : 'Voz'}</span>
             </button>
           </div>
         </div>
@@ -171,7 +173,7 @@ export const ChannelList: React.FC<ChannelListProps> = ({
               onClick={() => setGroupFilter(g.id)}
               data-tip-title={`Filtrar: ${g.id === 'all' ? 'Todas las pistas' : `Grupo ${g.label}`}`}
               data-tip="Muestra solo las pistas asignadas a este bus de grupo."
-              className={`flex-1 rounded-sm py-0.5 text-[11px] font-medium studio-transition whitespace-nowrap ${
+              className={`flex-1 min-h-[44px] sm:min-h-0 rounded-sm py-1 sm:py-0.5 text-xs sm:text-[11px] font-medium studio-transition whitespace-nowrap ${
                 groupFilter === g.id
                   ? 'bg-[#1C1E2B] text-[#F8FAFC]'
                   : 'text-[#64748B] hover:text-[#CBD5E1]'
@@ -307,7 +309,7 @@ export const ChannelList: React.FC<ChannelListProps> = ({
 
                   {/* Mute / Solo toggles */}
                   <div
-                    className="flex items-center gap-1 shrink-0"
+                    className="flex items-center gap-1.5 sm:gap-1 shrink-0"
                     onClick={(e) => e.stopPropagation()}
                   >
                     <button
@@ -317,7 +319,7 @@ export const ChannelList: React.FC<ChannelListProps> = ({
                       data-tip-title="Silenciar (Mute)"
                       data-tip="Silencia temporalmente esta pista sin perder su volumen ni su posición 3D."
                       onClick={() => onUpdateChannel(ch.id, { mute: !ch.mute }, true)}
-                      className={`w-6 h-5 rounded text-[10px] font-semibold studio-transition ${
+                      className={`min-w-[44px] min-h-[44px] sm:min-w-0 sm:min-h-0 sm:w-6 sm:h-5 rounded text-xs sm:text-[10px] font-semibold studio-transition ${
                         ch.mute
                           ? 'bg-[#E11D48] text-white'
                           : 'bg-[#191B26] text-[#94A3B8] hover:text-[#F8FAFC]'
@@ -332,7 +334,7 @@ export const ChannelList: React.FC<ChannelListProps> = ({
                       data-tip-title="Solo"
                       data-tip="Escucha únicamente esta pista (y las demás en Solo) para aislar detalles y espacialización."
                       onClick={() => onUpdateChannel(ch.id, { solo: !ch.solo }, true)}
-                      className={`w-6 h-5 rounded text-[10px] font-semibold studio-transition ${
+                      className={`min-w-[44px] min-h-[44px] sm:min-w-0 sm:min-h-0 sm:w-6 sm:h-5 rounded text-xs sm:text-[10px] font-semibold studio-transition ${
                         ch.solo
                           ? 'bg-[#8B5CF6] text-white'
                           : 'bg-[#191B26] text-[#94A3B8] hover:text-[#F8FAFC]'
@@ -441,9 +443,9 @@ export const ChannelList: React.FC<ChannelListProps> = ({
                           data-tip-title="Duplicar pista"
                           data-tip="Crea una copia completa de esta pista con sus clips, posición 3D y ecualizador."
                           onClick={() => onDuplicateChannel(ch.id)}
-                          className="rounded p-1 text-[#94A3B8] hover:bg-[#1E2130] hover:text-[#F8FAFC] studio-transition"
+                          className="flex min-w-[44px] min-h-[44px] sm:min-w-0 sm:min-h-0 items-center justify-center rounded p-1 text-[#94A3B8] hover:bg-[#1E2130] hover:text-[#F8FAFC] studio-transition"
                         >
-                          <Copy className="w-3.5 h-3.5" aria-hidden="true" />
+                          <Copy className="w-4 h-4 sm:w-3.5 sm:h-3.5" aria-hidden="true" />
                         </button>
                         <button
                           type="button"
@@ -451,9 +453,9 @@ export const ChannelList: React.FC<ChannelListProps> = ({
                           data-tip-title="Eliminar pista"
                           data-tip="Elimina esta pista del proyecto. Puedes recuperarla con Deshacer (Ctrl+Z)."
                           onClick={() => onDeleteChannel(ch.id)}
-                          className="rounded p-1 text-[#94A3B8] hover:bg-[#E11D48]/20 hover:text-[#FB7185] studio-transition"
+                          className="flex min-w-[44px] min-h-[44px] sm:min-w-0 sm:min-h-0 items-center justify-center rounded p-1 text-[#94A3B8] hover:bg-[#E11D48]/20 hover:text-[#FB7185] studio-transition"
                         >
-                          <Trash2 className="w-3.5 h-3.5" aria-hidden="true" />
+                          <Trash2 className="w-4 h-4 sm:w-3.5 sm:h-3.5" aria-hidden="true" />
                         </button>
                       </div>
                     </div>

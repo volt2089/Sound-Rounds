@@ -21,6 +21,8 @@ export default defineConfig(() => {
           theme_color: '#07070A',
           background_color: '#07070A',
           display: 'standalone',
+          orientation: 'any',
+          categories: ['music', 'multimedia', 'utilities'],
           start_url: '/',
           scope: '/',
           icons: [

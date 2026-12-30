@@ -42,6 +42,13 @@ import {
 import { RenderedExportResult, renderProjectOffline } from './offlineExporter';
 import { getClipDuration, getProjectDuration, isChannelAudible } from '../state/channelLogic';
 import { buildDemoProject } from './demoSounds';
+import {
+  buildMicConstraints,
+  checkMicrophoneEnvironment,
+  formatMicrophoneError,
+  isOverconstrainedError,
+  selectPreferredRecordingMimeType,
+} from './mobileMic';
 
 interface ReflectionWallTap {
   delay: DelayNode;
@@ -1581,38 +1588,94 @@ export class OrbitaAudioEngine {
 
   public async startMicRecording(): Promise<void> {
     if (this.isRecording) return;
-    if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
-      throw new Error('Tu navegador no permite acceso al micrófono en este entorno.');
+
+    const isSecure = typeof window !== 'undefined' ? window.isSecureContext : true;
+    const envCheck = checkMicrophoneEnvironment({
+      isSecureContext: isSecure,
+      hasMediaDevices: typeof navigator !== 'undefined' && Boolean(navigator.mediaDevices),
+      hasGetUserMedia:
+        typeof navigator !== 'undefined' &&
+        Boolean(navigator.mediaDevices) &&
+        typeof navigator.mediaDevices.getUserMedia === 'function',
+      hasMediaRecorder: typeof MediaRecorder !== 'undefined',
+      hostname: typeof window !== 'undefined' ? window.location.hostname : undefined,
+    });
+
+    if (!envCheck.ok) {
+      throw new Error(envCheck.errorMessage);
     }
 
-    const stream = await navigator.mediaDevices.getUserMedia({
-      audio: {
-        echoCancellation: false,
-        noiseSuppression: false,
-        autoGainControl: false,
-      },
-    });
+    // Unlock AudioContext during the user tap gesture so mobile iOS/Android can decode & play right after
+    await this.ensureContext();
+
+    let stream: MediaStream;
+    try {
+      stream = await navigator.mediaDevices.getUserMedia(buildMicConstraints(false));
+    } catch (err) {
+      if (isOverconstrainedError(err)) {
+        try {
+          stream = await navigator.mediaDevices.getUserMedia(buildMicConstraints(true));
+        } catch (fallbackErr) {
+          throw new Error(formatMicrophoneError(fallbackErr, isSecure));
+        }
+      } else {
+        throw new Error(formatMicrophoneError(err, isSecure));
+      }
+    }
+
     this.mediaStream = stream;
     this.recordedChunks = [];
 
-    const recorder = new MediaRecorder(stream);
-    recorder.ondataavailable = (ev) => {
-      if (ev.data.size > 0) this.recordedChunks.push(ev.data);
-    };
-    recorder.start(100);
-    this.mediaRecorder = recorder;
-    this.isRecording = true;
+    try {
+      const preferredMime = selectPreferredRecordingMimeType(
+        typeof MediaRecorder.isTypeSupported === 'function'
+          ? (mime) => MediaRecorder.isTypeSupported(mime)
+          : undefined,
+      );
+      const recorder = preferredMime
+        ? new MediaRecorder(stream, { mimeType: preferredMime })
+        : new MediaRecorder(stream);
+
+      recorder.ondataavailable = (ev) => {
+        if (ev.data && ev.data.size > 0) this.recordedChunks.push(ev.data);
+      };
+      recorder.start(250);
+      this.mediaRecorder = recorder;
+      this.isRecording = true;
+    } catch (err) {
+      stream.getTracks().forEach((t) => t.stop());
+      this.mediaStream = null;
+      this.mediaRecorder = null;
+      this.isRecording = false;
+      throw new Error(formatMicrophoneError(err, isSecure));
+    }
   }
 
   public async stopMicRecording(startTime = 0): Promise<AudioClip | null> {
     if (!this.isRecording || !this.mediaRecorder) return null;
 
     const recorder = this.mediaRecorder;
-    const blob = await new Promise<Blob>((resolve) => {
+    const fallbackMime =
+      recorder.mimeType ||
+      selectPreferredRecordingMimeType(
+        typeof MediaRecorder !== 'undefined' && typeof MediaRecorder.isTypeSupported === 'function'
+          ? (mime) => MediaRecorder.isTypeSupported(mime)
+          : undefined,
+      ) ||
+      'audio/webm';
+
+    const blob = await new Promise<Blob>((resolve, reject) => {
       recorder.onstop = () => {
-        resolve(new Blob(this.recordedChunks, { type: recorder.mimeType || 'audio/webm' }));
+        resolve(new Blob(this.recordedChunks, { type: recorder.mimeType || fallbackMime }));
       };
-      recorder.stop();
+      recorder.onerror = (ev) => {
+        reject(ev);
+      };
+      if (recorder.state !== 'inactive') {
+        recorder.stop();
+      } else {
+        resolve(new Blob(this.recordedChunks, { type: recorder.mimeType || fallbackMime }));
+      }
     });
 
     this.mediaStream?.getTracks().forEach((t) => t.stop());
@@ -1623,7 +1686,7 @@ export class OrbitaAudioEngine {
     if (blob.size === 0) return null;
     const ctx = await this.ensureContext();
     const arr = await blob.arrayBuffer();
-    const audioBuffer = await ctx.decodeAudioData(arr);
+    const audioBuffer = await ctx.decodeAudioData(arr.slice(0));
     const bufferId = `rec-${Date.now()}`;
     this.buffers.set(bufferId, audioBuffer);
 

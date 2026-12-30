@@ -60,9 +60,9 @@ export const VoltByteLogo: React.FC<VoltByteLogoProps> = ({
       {showWordmark && (
         <span
           style={{ fontFamily: 'var(--font-display)' }}
-          className="text-[12.5px] sm:text-[15px] font-semibold tracking-[-0.015em] text-[#F8FAFC] whitespace-nowrap shrink-0"
+          className="hidden min-[350px]:inline text-[13px] sm:text-[15px] font-semibold tracking-[-0.015em] text-[#F8FAFC] whitespace-nowrap shrink-0"
         >
-          VoltByte Sound Rounds
+          VoltByte<span className="hidden sm:inline"> Sound Rounds</span>
         </span>
       )}
     </div>

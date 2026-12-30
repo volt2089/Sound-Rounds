@@ -51,7 +51,7 @@ export const TopBar: React.FC<TopBarProps> = ({
   lrTesting,
 }) => {
   return (
-    <header className="flex h-11 shrink-0 items-center justify-between gap-1.5 sm:gap-3 border-b border-[#1D1F2C] bg-[#0A0B10] px-2 sm:px-3.5 select-none overflow-hidden">
+    <header className="pt-safe flex min-h-[54px] sm:min-h-0 sm:h-11 shrink-0 items-center justify-between gap-1 sm:gap-3 border-b border-[#1D1F2C] bg-[#0A0B10] px-2 sm:px-3.5 select-none overflow-hidden">
       {/* Zone 1: VoltByte Sound Rounds Brand Mark */}
       <div
         className="flex items-center shrink-0"
@@ -62,7 +62,7 @@ export const TopBar: React.FC<TopBarProps> = ({
       </div>
 
       {/* Zone 2: Minimalist Studio Transport & History */}
-      <div className="flex items-center gap-1.5 sm:gap-2 min-w-0">
+      <div className="flex items-center gap-1 sm:gap-2 min-w-0">
         <div
           role="group"
           aria-label="Transporte de reproducción"
@@ -74,16 +74,16 @@ export const TopBar: React.FC<TopBarProps> = ({
             aria-label={isPlaying ? 'Pausar reproducción' : 'Iniciar reproducción'}
             data-tip-title={isPlaying ? 'Pausar (Espacio)' : 'Reproducir (Espacio)'}
             data-tip="Inicia o pausa la reproducción de todas las pistas con posicionamiento 3D, reflexiones, reverb y automatizaciones."
-            className={`flex items-center gap-1.5 rounded px-1.5 sm:px-2.5 py-1 text-xs font-medium studio-transition whitespace-nowrap shrink-0 ${
+            className={`flex min-h-[44px] min-w-[44px] sm:min-h-0 sm:min-w-0 items-center justify-center gap-1.5 rounded px-2 sm:px-2.5 py-1 text-xs font-medium studio-transition whitespace-nowrap shrink-0 ${
               isPlaying
                 ? 'bg-[#8B5CF6] text-[#F8FAFC]'
                 : 'text-[#F8FAFC] hover:bg-[#1D202E]'
             }`}
           >
             {isPlaying ? (
-              <Pause className="w-3.5 h-3.5 fill-current" aria-hidden="true" />
+              <Pause className="w-4 h-4 sm:w-3.5 sm:h-3.5 fill-current" aria-hidden="true" />
             ) : (
-              <Play className="w-3.5 h-3.5 fill-current" aria-hidden="true" />
+              <Play className="w-4 h-4 sm:w-3.5 sm:h-3.5 fill-current" aria-hidden="true" />
             )}
             <span className="hidden sm:inline">{isPlaying ? 'Pausa' : 'Reproducir'}</span>
           </button>
@@ -94,9 +94,9 @@ export const TopBar: React.FC<TopBarProps> = ({
             aria-label="Detener reproducción y volver al inicio"
             data-tip-title="Detener (Enter)"
             data-tip="Detiene el audio y devuelve el cursor de reproducción al segundo 00:00.00."
-            className="flex items-center justify-center rounded px-1.5 sm:px-2 py-1 text-[#94A3B8] hover:text-[#F8FAFC] hover:bg-[#1D202E] studio-transition"
+            className="flex min-h-[44px] min-w-[44px] sm:min-h-0 sm:min-w-0 items-center justify-center rounded px-2 py-1 text-[#94A3B8] hover:text-[#F8FAFC] hover:bg-[#1D202E] studio-transition"
           >
-            <Square className="w-3.5 h-3.5 fill-current" aria-hidden="true" />
+            <Square className="w-4 h-4 sm:w-3.5 sm:h-3.5 fill-current" aria-hidden="true" />
           </button>
 
           <button
@@ -106,13 +106,13 @@ export const TopBar: React.FC<TopBarProps> = ({
             aria-label="Alternar bucle"
             data-tip-title="Bucle continuo (L)"
             data-tip="Repite automáticamente el tramo marcado en la línea de tiempo para afinar mezclas y trayectorias 3D."
-            className={`flex items-center justify-center rounded px-1.5 sm:px-2 py-1 studio-transition ${
+            className={`flex min-h-[44px] min-w-[44px] sm:min-h-0 sm:min-w-0 items-center justify-center rounded px-2 py-1 studio-transition ${
               loopEnabled
                 ? 'bg-[#8B5CF6]/20 text-[#A78BFA]'
                 : 'text-[#64748B] hover:text-[#F8FAFC] hover:bg-[#1D202E]'
             }`}
           >
-            <Repeat className="w-3.5 h-3.5" aria-hidden="true" />
+            <Repeat className="w-4 h-4 sm:w-3.5 sm:h-3.5" aria-hidden="true" />
           </button>
         </div>
 
@@ -171,17 +171,18 @@ export const TopBar: React.FC<TopBarProps> = ({
       </div>
 
       {/* Zone 3: Export Audio CTA, Demo, Help & PWA */}
-      <div className="flex items-center gap-1.5 shrink-0">
+      <div className="flex items-center gap-1 sm:gap-1.5 shrink-0">
         <button
           type="button"
           onClick={onOpenExport}
           data-testid="open-export-btn"
+          aria-label="Exportar audio con movimientos 3D"
           data-tip-title="Exportar audio con movimientos 3D"
           data-tip="Renderiza y descarga tu proyecto en WAV (Binaural, Estéreo, 5.1, 7.1, Atmos o Ambisonics) conservando todos los movimientos y automatizaciones."
-          className="flex items-center gap-1 sm:gap-1.5 rounded-md bg-[#F8FAFC] px-1.5 sm:px-2.5 py-1 text-[11px] sm:text-xs font-semibold text-[#07070A] hover:bg-white studio-transition whitespace-nowrap shrink-0"
+          className="flex min-h-[44px] min-w-[44px] sm:min-h-0 sm:min-w-0 items-center justify-center gap-1 sm:gap-1.5 rounded-md bg-[#F8FAFC] px-2 sm:px-2.5 py-1 text-[11px] sm:text-xs font-semibold text-[#07070A] hover:bg-white studio-transition whitespace-nowrap shrink-0"
         >
-          <Download className="w-3.5 h-3.5" aria-hidden="true" />
-          <span>Exportar<span className="hidden sm:inline"> audio</span></span>
+          <Download className="w-4 h-4 sm:w-3.5 sm:h-3.5" aria-hidden="true" />
+          <span className="hidden sm:inline">Exportar audio</span>
         </button>
 
         <button
@@ -201,9 +202,9 @@ export const TopBar: React.FC<TopBarProps> = ({
           aria-label="Abrir ayuda y atajos de teclado"
           data-tip-title="Ayuda y atajos (?)"
           data-tip="Abre la guía rápida de VoltByte Sound Rounds y la lista de atajos de teclado."
-          className="flex items-center gap-1 rounded-md border border-[#222533] bg-[#12131B] px-1.5 sm:px-2 py-1 text-xs font-medium text-[#CBD5E1] hover:text-[#F8FAFC] hover:border-[#34384E] studio-transition whitespace-nowrap shrink-0"
+          className="flex min-h-[44px] min-w-[44px] sm:min-h-0 sm:min-w-0 items-center justify-center gap-1 rounded-md border border-[#222533] bg-[#12131B] px-2 py-1 text-xs font-medium text-[#CBD5E1] hover:text-[#F8FAFC] hover:border-[#34384E] studio-transition whitespace-nowrap shrink-0"
         >
-          <HelpCircle className="w-3.5 h-3.5" aria-hidden="true" />
+          <HelpCircle className="w-4 h-4 sm:w-3.5 sm:h-3.5" aria-hidden="true" />
           <span className="hidden md:inline">Ayuda</span>
         </button>
 
